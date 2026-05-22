@@ -1,5 +1,6 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
+import { logout } from '../services/api';
 
 export default function DrawerContent({ navigation }) {
   // Temporary user data
@@ -54,6 +55,7 @@ export default function DrawerContent({ navigation }) {
       {/* Logout: close drawer and navigate to Login (outside drawer) */}
       <TouchableOpacity
         onPress={() => {
+          
           navigation.closeDrawer();
           navigation.navigate('Login');
         }}

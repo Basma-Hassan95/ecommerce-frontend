@@ -1,16 +1,53 @@
-import { View, Text, TextInput, TouchableOpacity, ScrollView, Touchable } from 'react-native';
-import { use, useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
+import { useState } from 'react';
 import { Feather, FontAwesome } from '@expo/vector-icons';
+import { signup } from '../services/api';
 
 export default function SignUpScreen({navigation}){
     const [name,setName] = useState('');
     const [email,setEmail] = useState('');
     const [password,setPassword] = useState('');
+    const [loading, setloading] = useState(false);
+    const [error,setError] = useState('');
+
+
+    const handleSignup = async () =>{
+        if(!name || !email || !password){
+            setError('Please fill all fields')
+            return;
+        }
+
+        setloading(true);
+        setError('');
+
+        const result = await signup(name,email,password);
+
+        setloading(false);
+
+        if(result.error){
+            setError(result.error || 'Signup failed. Please try again');
+        } else if(result.token){
+             //Token already saved in api.js, navigation to Main app
+             navigation.replace('MainApp');
+        }else{
+            setError('Invalid response from server')
+        }
+    }
 
     return(
         <View className="flex-1 bg-white p-6 justify-center">
            <Text className="text-3xl font-bold text-center mb-2">Create an Account</Text>
            <Text className="text-gray-500 text-center mb-8">Sign up to get started</Text>
+
+           {/* Error */}
+
+           {error ? (
+            <View className="bg-red-100 p-3 rounded-lg mb-4">
+
+                <Text className="text-red-600 text-center">{error}</Text>
+
+            </View>
+           ):(null)}
 
            {/* Name */}
 
@@ -46,7 +83,7 @@ export default function SignUpScreen({navigation}){
                 <TextInput
                 placeholder='Password'
                 value={password}
-                onChangeText={setEmail}
+                onChangeText={setPassword}
                 secureTextEntry
                 className="flex-1 p-3 ml-2"
                 />
@@ -60,8 +97,16 @@ export default function SignUpScreen({navigation}){
 
                {/* Registration Button */}
 
-               <TouchableOpacity className="bg-purple-600 py-3 rounded-lg mb-6">
-                     <Text className="text-white text-center font-bold">Create Account</Text>
+               <TouchableOpacity 
+                 onPress={handleSignup}
+                 disabled={loading}
+                 className={`py-3 rounded-lg mb-6 ${loading ? 'bg-purple-400' : 'bg-purple-600'}`}>
+                    {loading ? (
+                        <ActivityIndicator color="white"/>
+                    ):(
+                        <Text className="text-white text-center font-bold">Create an Account</Text>
+                    )}
+                    
                </TouchableOpacity>
 
                  {/* OR Continue with */}

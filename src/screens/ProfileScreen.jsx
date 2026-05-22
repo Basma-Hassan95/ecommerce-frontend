@@ -1,9 +1,11 @@
 import { View, Text, TextInput, TouchableOpacity, ScrollView } from 'react-native';
 import { useState } from 'react';
 import { Feather } from '@expo/vector-icons';
+import { logout } from '../services/api';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
-export default function ProfileScreen(){
+export default function ProfileScreen({navigation}){
 
   // Personal Detail
 
@@ -23,6 +25,11 @@ export default function ProfileScreen(){
   const [accountNumber, setAccountNumber] = useState('20430xxxxx');
   const [accountHolder, setAccountHolder] = useState('Basma Hassan');
   const [ifscCode, setIfscCode] = useState('SBIN00428')
+
+  const handleLogout = async () => {
+  await logout();
+  navigation.replace('Login');
+};
 
 
   return(
@@ -138,8 +145,10 @@ export default function ProfileScreen(){
 
 
         {/* Save Button */}
-        <TouchableOpacity className="bg-purple-600 py-4 rounded-lg mb-8">
-          <Text className="text-white text-center font-bold text-lg">Save Changes</Text>
+        <TouchableOpacity
+         onPress={handleLogout}
+         className="bg-purple-600 py-4 rounded-lg mb-8">
+          <Text className="text-white text-center font-bold text-lg">Logout</Text>
         </TouchableOpacity>
       </View>
     </ScrollView>

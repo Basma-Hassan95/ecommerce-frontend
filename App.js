@@ -2,7 +2,7 @@ import 'react-native-gesture-handler';
 import "./global.css";                 
 import React from 'react';
 import {View, TouchableOpacity } from 'react-native';
-import { NavigationContainer } from "@react-navigation/native";
+import { NavigationContainer, DefaultTheme } from "@react-navigation/native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createDrawerNavigator } from '@react-navigation/drawer';
@@ -117,6 +117,14 @@ function DrawerNavigator() {
 
 // 3. Main App Function
 export default function App() {
+
+    const MyTheme = {
+    ...DefaultTheme,
+    colors: {
+      ...DefaultTheme.colors,
+      background: 'white',
+    },
+  };
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       
@@ -131,6 +139,9 @@ export default function App() {
               <Stack.Screen name="Login" component={LoginScreen} />
               <Stack.Screen name="SignUp" component={SignUpScreen} />
               <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+              
+              {/* ✅ ProductDetails – Root stack mein (Wishlist ke liye direct access) */}
+              <Stack.Screen name="ProductDetails" component={ProductDetailsScreen} />
 
                {/* Main App (Bottom Tabs) */}
               
